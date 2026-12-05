@@ -29,10 +29,10 @@ def PDG_precision(std_dev):
     exponent = first_digit(std_dev)
 
     if exponent >= 0:
-        (exponent, factor) = (exponent-2, 1)
+        (exponent, factor) = (exponent - 2, 1)
     else:
-        (exponent, factor) = (exponent+1, 1000)
-    digits = int(std_dev/10.**exponent*factor)  # int rounds towards zero
+        (exponent, factor) = (exponent + 1, 1000)
+    digits = int(std_dev / 10.0**exponent * factor)  # int rounds towards zero
 
     # Rules:
     if digits <= 354:
@@ -41,7 +41,7 @@ def PDG_precision(std_dev):
         return (1, std_dev)
     else:
         # the parentheses matter, for very small or very large std_dev
-        return (2, 10.**exponent*(1000/factor))
+        return (2, 10.0**exponent * (1000 / factor))
 
 
 def signif_dgt_to_limit(value, num_signif_d):
