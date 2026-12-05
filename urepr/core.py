@@ -1280,7 +1280,7 @@ def uformat(nominal_value, std_dev, format_spec='', common_exponent=True):
                       options=options)
 
 
-def uformatul(nominal_value, upper, lower, format_spec=''):
+def uformatul(nominal_value, upper, lower, format_spec='', common_exponent=True):
     """Formats a number with upper and lower uncertainties. """
 
     # Format specification parsing:
