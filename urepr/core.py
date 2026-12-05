@@ -1403,6 +1403,8 @@ def uformatul(nominal_value, upper, lower, format_spec='', common_exponent=True)
             else:
                 use_exp = True
 
+    use_exp &= common_exponent
+
     if use_exp:
 
         factor = 10.**common_exp
