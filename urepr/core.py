@@ -820,7 +820,7 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
     return value_str
 
 
-def uformat(nominal_value, std_dev, format_spec=''):
+def uformat(nominal_value, std_dev, format_spec='', common_exponent=True):
     """Formats a number with uncertainty.
 
     The format specification are the same as for format() for
@@ -1193,6 +1193,8 @@ def uformat(nominal_value, std_dev, format_spec=''):
                 use_exp = False
             else:
                 use_exp = True
+
+    use_exp &= common_exponent
 
     ########################################
 
