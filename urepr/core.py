@@ -1,11 +1,5 @@
 import re
 import math
-from math import sqrt, log, isnan, isinf
-
-try:
-    from math import isinfinite  # !! Python 3.2+
-except ImportError:
-    def isinfinite(x): return isinf(x) or isnan(x)
 
 
 def first_digit(value):
@@ -180,7 +174,7 @@ def format_num(nom_val_main, error_main, common_exp,
             percent_str += ' \\'
         percent_str += '%'
 
-    special_error = not error_main or isinfinite(error_main)
+    special_error = not error_main or math.isinf(error_main)
 
     if special_error and fmt_parts['type'] in ('', 'g', 'G'):
         fmt_suffix_n = (fmt_parts['prec'] or '')+fmt_parts['type']
@@ -191,11 +185,11 @@ def format_num(nom_val_main, error_main, common_exp,
 
         if error_main == 0:
             uncert_str = '0'
-        elif isnan(error_main):
+        elif math.isnan(error_main):
             uncert_str = robust_format(error_main, main_pres_type)
             if 'L' in options:
                 uncert_str = r'\mathrm{%s}' % uncert_str
-        elif isinf(error_main):
+        elif math.isinf(error_main):
             if 'L' in options:
                 uncert_str = r'\infty'
             else:
@@ -229,9 +223,9 @@ def format_num(nom_val_main, error_main, common_exp,
 
         if 'L' in options:
 
-            if isnan(nom_val_main):
+            if math.isnan(nom_val_main):
                 nom_val_str = r'\mathrm{%s}' % nom_val_str
-            elif isinf(nom_val_main):
+            elif math.isinf(nom_val_main):
                 nom_val_str = r'%s\infty' % ('-' if nom_val_main < 0 else '')
 
         value_str = nom_val_str+value_end
@@ -247,7 +241,7 @@ def format_num(nom_val_main, error_main, common_exp,
 
         error_has_exp = not any_exp_factored and not special_error
 
-        nom_has_exp = not any_exp_factored and not isinfinite(nom_val_main)
+        nom_has_exp = not any_exp_factored and math.isfinite(nom_val_main)
 
         if fmt_parts['width']:  # Individual widths
 
@@ -278,7 +272,7 @@ def format_num(nom_val_main, error_main, common_exp,
         nom_val_str = robust_format(nom_val_main, fmt_prefix_n+fmt_suffix_n)
 
         if error_main:
-            if (isinfinite(nom_val_main) 
+            if (math.isinf(nom_val_main) 
                     and fmt_parts['type'] in ('', 'g', 'G')):
                 fmt_suffix_e = (fmt_parts['prec'] or '')+fmt_parts['type']
             else:
@@ -290,14 +284,14 @@ def format_num(nom_val_main, error_main, common_exp,
 
         if 'L' in options:
 
-            if isnan(nom_val_main):
+            if math.isnan(nom_val_main):
                 nom_val_str = r'\mathrm{%s}' % nom_val_str
-            elif isinf(nom_val_main):
+            elif math.isinf(nom_val_main):
                 nom_val_str = r'%s\infty' % ('-' if nom_val_main < 0 else '')
 
-            if isnan(error_main):
+            if math.isnan(error_main):
                 error_str = r'\mathrm{%s}' % error_str
-            elif isinf(error_main):
+            elif math.isinf(error_main):
                 error_str = r'\infty'
 
         if nom_has_exp:
@@ -439,8 +433,8 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
 
     # Only true if the error should not have an exponent (has priority
     # over common_exp):
-    special_error = not upper_main or isinfinite(upper_main)
-    special_error |= not lower_main or isinfinite(lower_main)
+    special_error = not upper_main or math.isinf(upper_main)
+    special_error |= not lower_main or math.isinf(lower_main)
 
     # Nicer representation of the main nominal part, with no trailing
     # zeros, when the error does not have a defined number of
@@ -470,11 +464,11 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         if upper_main == 0:
             # The error is exactly zero
             uncert_str = '0'
-        elif isnan(upper_main):
+        elif math.isnan(upper_main):
             uncert_str = robust_format(upper_main, main_pres_type)
             if 'L' in options:
                 uncert_str = r'\mathrm{%s}' % uncert_str
-        elif isinf(upper_main):
+        elif math.isinf(upper_main):
             if 'L' in options:
                 uncert_str = r'\infty'
             else:
@@ -513,11 +507,11 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         if lower_main == 0:
             # The error is exactly zero
             uncert_str_lower = '0'
-        elif isnan(lower_main):
+        elif math.isnan(lower_main):
             uncert_str_lower = robust_format(lower_main, main_pres_type)
             if 'L' in options:
                 uncert_str_lower = r'\mathrm{%s}' % uncert_str_lower
-        elif isinf(lower_main):
+        elif math.isinf(lower_main):
             if 'L' in options:
                 uncert_str_lower = r'\infty'
             else:
@@ -589,9 +583,9 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         # existing value (for NaN vs nan):
         if 'L' in options:
 
-            if isnan(nom_val_main):
+            if math.isnan(nom_val_main):
                 nom_val_str = r'\mathrm{%s}' % nom_val_str
-            elif isinf(nom_val_main):
+            elif math.isinf(nom_val_main):
                 # !! It is wasteful, in this case, to replace
                 # nom_val_str: could this be avoided while avoiding to
                 # duplicate the formula for nom_val_str for the common
@@ -630,7 +624,7 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
 
         # Like error_has_exp, but only for real number handling
         # (there is no special meaning to a zero nominal value):
-        nom_has_exp = not any_exp_factored and not isinfinite(nom_val_main)
+        nom_has_exp = not any_exp_factored and math.isfinite(nom_val_main)
 
         # Prefix for the parts:
         if fmt_parts['width']:  # Individual widths
@@ -698,7 +692,7 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         if upper_main:
             # The handling of NaN/inf in the nominal value identical to
             # the handling of NaN/inf in the standard deviation:
-            if (isinfinite(nom_val_main)
+            if (math.isinf(nom_val_main)
                 # Only some formats have a nicer representation:
                     and fmt_parts['type'] in ('', 'g', 'G')):
                 # The error can be formatted independently:
@@ -713,7 +707,7 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         if lower_main:
             # The handling of NaN/inf in the nominal value identical to
             # the handling of NaN/inf in the standard deviation:
-            if (isinfinite(nom_val_main)
+            if (math.isinf(nom_val_main)
                 # Only some formats have a nicer representation:
                     and fmt_parts['type'] in ('', 'g', 'G')):
                 # The error can be formatted independently:
@@ -729,19 +723,19 @@ def format_num_ul(nom_val_main, upper_main, lower_main, common_exp,
         # Overriding of nom_val_str and error_str for LaTeX:
         if 'L' in options:
 
-            if isnan(nom_val_main):
+            if math.isnan(nom_val_main):
                 nom_val_str = r'\mathrm{%s}' % nom_val_str
-            elif isinf(nom_val_main):
+            elif math.isinf(nom_val_main):
                 nom_val_str = r'%s\infty' % ('-' if nom_val_main < 0 else '')
 
-            if isnan(upper_main):
+            if math.isnan(upper_main):
                 error_str_upper = r'\mathrm{%s}' % error_str_upper
-            elif isinf(upper_main):
+            elif math.isinf(upper_main):
                 error_str_upper = r'\infty'
 
-            if isnan(lower_main):
+            if math.isnan(lower_main):
                 error_str_lower = r'\mathrm{%s}' % error_str_lower
-            elif isinf(lower_main):
+            elif math.isinf(lower_main):
                 error_str_lower = r'\infty'
 
         if nom_has_exp:
@@ -1006,7 +1000,7 @@ def uformat(nominal_value, std_dev, format_spec=''):
     # Non-real values (nominal value or standard deviation) must
     # be handled in a specific way:
     real_values = [value for value in [abs(nom_val), std_dev]
-                   if not isinfinite(value)]
+                   if math.isfinite(value)]
 
     # Calculation of digits_limit, which defines the precision of
     # the nominal value and of the standard deviation (it can be
@@ -1043,7 +1037,7 @@ def uformat(nominal_value, std_dev, format_spec=''):
         # meaning. This gives us the *effective* uncertainty
         # control mode:
         and std_dev
-            and not isinfinite(std_dev)):
+            and math.isfinite(std_dev)):
 
         # The number of significant digits on the uncertainty is
         # controlled.
@@ -1330,7 +1324,7 @@ def uformatul(nominal_value, upper, lower, format_spec=''):
     # Non-real values (nominal value or upper, lower) must be handled in a
     # specific way:
     real_values = [value for value in [abs(nom_val), upper, lower]
-                    if not isinfinite(value)]
+                    if math.isfinite(value)]
 
     if pres_type in (None, 'e', 'E', 'g', 'G'):
         try:
@@ -1343,8 +1337,8 @@ def uformatul(nominal_value, upper, lower, format_spec=''):
             or match.group('uncert_prec'))  # Explicit control
         and upper
         and lower
-        and not isinfinite(upper)
-            and not isinfinite(lower)):
+        and math.isfinite(upper)
+            and math.isfinite(lower)):
 
         # Number of significant digits to use:
         if fmt_prec:
