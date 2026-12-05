@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "urepr"
-version = "0.0.1"
+version = "0.0.2"
 description = "Uncertainty representation"
 authors = [
     {name = "João Faria", email = "joao.faria@unige.ch"}
