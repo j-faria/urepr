@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urepr"
+version = "0.0.1"
+description = "Uncertainty representation"
+authors = [
+    {name = "João Faria", email = "joao.faria@unige.ch"}
+]
+license = {text = "MIT"}
+urls = {Homepage = "https://github.com/j-faria/urepr"}
+
+[tool.setuptools]
+packages = ["urepr"]
